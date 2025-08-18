@@ -1,0 +1,21 @@
+import unittest
+
+def unpack_tuple(tup):
+    a, b, *rest = tuple
+    return a, b, rest
+
+class TestUnpackTuple(unittest.TestCase):
+    def test_unpack_tuple(self):
+        tup = (10, 20, 30, 40)
+        a, b, rest = unpack_tuple(tup)
+        self.assertEqual(a, 10)
+        self.assertEqual(b, 20)
+        self.assertEqual(rest, [30, 40])
+
+ def test_unpack_tuple_with_less_elements(self):
+        tup = (10, 20)
+        with self.assertRaises(ValueError):
+            unpack_tuple(tup)
+
+
+
